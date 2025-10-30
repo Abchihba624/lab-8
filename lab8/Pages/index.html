@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 8 - Работа с состояниями</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lab 8 — Работа с состояниями в ASP.NET Core</h1>
+
+    <h2>Серверная сессия</h2>
+    <form action="/set-session" method="post">
+        <input type="text" name="sessionValue" placeholder="Введите значение">
+        <button type="submit">Сохранить в сессии</button>
+    </form>
+    <a href="/get-session" target="_blank">Получить значение из сессии</a>
+
+    <hr>
+
+    <h2>Cookie</h2>
+    <form action="/set-cookie" method="post">
+        <input type="text" name="cookieValue" placeholder="Введите значение">
+        <button type="submit">Сохранить cookie</button>
+    </form>
+    <a href="/get-cookie" target="_blank">Получить cookie</a>
+
+    <hr>
+
+    <h2>localStorage и sessionStorage (клиент)</h2>
+    <div>
+        <input id="localInput" type="text" placeholder="Значение для localStorage">
+        <button onclick="saveLocal()">Сохранить</button>
+        <button onclick="readLocal()">Показать</button>
+        <p id="localResult"></p>
+    </div>
+
+    <div>
+        <input id="sessionInput" type="text" placeholder="Значение для sessionStorage">
+        <button onclick="saveSession()">Сохранить</button>
+        <button onclick="readSession()">Показать</button>
+        <p id="sessionResult"></p>
+    </div>
+
+    <script>
+function saveLocal() {
+    const v = document.getElementById("localInput").value;
+    localStorage.setItem("localData", v);
+}
+
+function readLocal() {
+    document.getElementById("localResult").innerText = localStorage.getItem("localData") || "Нет данных";
+}
+
+function saveSession() {
+    const v = document.getElementById("sessionInput").value;
+    sessionStorage.setItem("sessionData", v);
+}
+
+function readSession() {
+    document.getElementById("sessionResult").innerText = sessionStorage.getItem("sessionData") || "Нет данных";
+}
+    </script>
+
+</body>
+</html>
